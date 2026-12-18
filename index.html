@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Discussion Room</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10111b;
+  color: #f5f5fa;
+}
+header {
+  padding: 22px 7%;
+  border-bottom: 1px solid #292b3b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #a78bfa; }
+.status { color: #9be6b0; font-size: 13px; }
+main { max-width: 850px; margin: 45px auto; padding: 20px; }
+h1 { font-size: 34px; margin-bottom: 8px; }
+.subtitle { color: #a5a6b8; margin-bottom: 30px; }
+.panel {
+  background: #191b29;
+  border: 1px solid #303247;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+label { display: block; margin-bottom: 10px; }
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #393b50;
+  background: #10111b;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  background: #8b5cf6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 14px;
+}
+button:hover { background: #7544df; }
+.ai {
+  border-left: 3px solid #8b5cf6;
+  padding: 14px 18px;
+  background: #202234;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+.ai.two { border-color: #38bdf8; }
+.ai small { color: #b9a2ff; }
+.ai.two small { color: #7dd3fc; }
+.ai p { color: #d5d6e2; line-height: 1.6; }
+.note { color: #9294a8; font-size: 13px; }
+footer { text-align: center; color: #77798d; padding: 25px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ AI <span>Discussion Room</span></div>
+  <div class="status">● Your room is ready</div>
+</header>
+
+<main>
+  <h1>Let's discuss something.</h1>
+  <p class="subtitle">Give two AI partners a topic and let them explore different ideas.</p>
+
+  <section class="panel">
+    <label for="topic">What should the AIs discuss?</label>
+    <input id="topic" placeholder="Example: Will AI change education?">
+    <button onclick="startDiscussion()">Start a discussion →</button>
+  </section>
+
+  <section class="panel">
+    <h3>💬 Discussion room</h3>
+    <div id="discussion">
+      <p class="note">Your discussion will appear here.</p>
+    </div>
+    <p class="note" id="status">AI connections have not been set up yet.</p>
+  </section>
+</main>
+
+<footer>Made with curiosity ✦ AI Discussion Room</footer>
+
+<script>
+function startDiscussion() {
+  const topic = document.getElementById("topic").value.trim();
+  const area = document.getElementById("discussion");
+  const status = document.getElementById("status");
+
+  if (!topic) {
+    alert("Please enter a discussion topic!");
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="ai">
+      <small>YOU · TOPIC</small>
+      <p>${escapeHTML(topic)}</p>
+    </div>
+    <div class="ai">
+      <small>AI PARTNER 1</small>
+      <p>Waiting for the AI connection. I'll share the first perspective on this topic.</p>
+    </div>
+    <div class="ai two">
+      <small>AI PARTNER 2</small>
+      <p>Waiting for the AI connection. I'll respond with another perspective.</p>
+    </div>
+  `;
+  status.textContent = "This is the website preview. AI connections come next.";
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+</script>
+</body>
+</html>
